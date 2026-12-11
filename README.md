@@ -27,6 +27,7 @@ Each map key is the diagnostic setting name. The `allLogs` category group includ
 
 ## Upgrade Notes
 
+- The Terraform requirement is now `~> 1.5` (previously `>= 1.3`). Several composed modules (for example `resource_names`, `monitor_scheduled_query_alert` and `subnet_route_table_assoc`) already require Terraform 1.5, so 1.5 is the verified minimum. Consumers on Terraform 1.3 or 1.4 must upgrade to 1.5 or later (below 2.0).
 - The default Key Vault role-assignment path remains legacy-address compatible to avoid destroy/recreate during upgrade:
   - Created key vault primary role: `module.key_vault_role_assignment[0]`
   - Additional key vault primary role per vault: `module.additional_key_vaults_role_assignment["<kv_id>"]`
@@ -67,7 +68,7 @@ The below diagram shows an architecture of a Private AKS clusters will all add-o
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.5.0, <= 1.5.5 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
 | <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | >= 1.4.0, < 2.0 |
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~>3.117 |
 

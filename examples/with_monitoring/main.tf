@@ -46,6 +46,7 @@ module "aks" {
   diagnostic_settings = {
     aks_diagnostics = {
       enabled_log = [{ category_group = "allLogs" }]
+      metrics     = [{ category = "AllMetrics", enabled = true }]
     }
   }
 
